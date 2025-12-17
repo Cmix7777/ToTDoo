@@ -1,0 +1,49 @@
+@model List<ToDOo.Models.TodoItem>
+@{
+    ViewData["Title"] = "Список задач";
+}
+
+<h1>Список задач</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Создать задачу</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Заголовок</th>
+            <th>Описание</th>
+            <th>Статус</th>
+            <th>Дата создания</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Description</td>
+                <td>
+                    @if (item.IsCompleted)
+                    {
+                        <span class="badge bg-success">Выполнена</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning">Не выполнена</span>
+                    }
+                </td>
+                <td>@item.CreatedUtc.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">Изменить</a>
+                    <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Удалить задачу?');">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
