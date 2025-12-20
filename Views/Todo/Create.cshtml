@@ -5,7 +5,8 @@
 
 <h1>Создать задачу</h1>
 
-<form asp-action="Create" method="post">
+<div class="form-wrapper">
+    <form asp-action="Create" method="post" class="mt-4">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="mb-3">
@@ -28,7 +29,10 @@
         </select>
     </div>
 
-    <button type="submit" class="btn btn-primary">Создать</button>
-    <a asp-action="Index" class="btn btn-secondary">Отмена</a>
-</form>
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary">Создать</button>
+            <a asp-action="Index" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</div>
 
